@@ -78,7 +78,7 @@ def cria_maquinas(numero_maquinas):
                  maq["amostra_atual"] = proxima["id"]
                  maq["inicio_ocupacao"] = tempo_atual
                  duracao = gera_tempo_servico(config["service_distribution"], config["mean_service_time"])
-                 lista_eventos.append((tempo_atual + duracao, EVENTO_SAIDA, proxima["id"], maq["id"])
+                 lista_eventos.append((tempo_atual + duracao, EVENTO_SAIDA, proxima["id"], maq["id"]))
             else:
                 maq["ocupada"] = False
                 maq["amostra_atual"] = None
