@@ -36,7 +36,7 @@ def cria_maquinas(numero_maquinas):
         maquinas.append(maquina)
     return maquinas
     
-    def simula_laboratorio(config):
+def simula_laboratorio(config):
     tempo_atual = 0.0
     contador_amostras = 0
     amostras_concluidas = 0
@@ -47,7 +47,6 @@ def cria_maquinas(numero_maquinas):
     t_primeira = gera_intervalo_chegada(config["lambda_rate"])
     if t_primeira <= config["simulation_time"]:
         lista_eventos.append((t_primeira, EVENTO_CHEGADA, f"A_{contador_amostras}"))
-    lista_eventos.append((t_primeira, EVENTO_CHEGADA, f"A_{contador_amostras}"))
     while lista_eventos:
         lista_eventos.sort(key=lambda ev: ev[0])
         evento_atual = lista_eventos.pop(0)
@@ -64,7 +63,7 @@ def cria_maquinas(numero_maquinas):
                  maquina_livre["ocupada"] = True
                  maquina_livre["amostra_atual"] = id_amostra
                  maquina_livre["inicio_ocupacao"] = tempo_atual
-                 duracao = gera_tempo_servico(config["service_distribution"],config["mean_service_time"], config["service_std_dev"])
+                 duracao = gera_tempo_servico(config["service_distribution"],config["mean_service_time"])
                  lista_eventos.append((tempo_atual + duracao, EVENTO_SAIDA,id_amostra, maquina_livre["id"]))
             else:fila_espera.append({"id": id_amostra, "tempo_chegada": tempo_atual})
         elif tipo_evento == EVENTO_SAIDA:
