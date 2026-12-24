@@ -64,7 +64,7 @@ def cria_maquinas(numero_maquinas):
                  maquina_livre["ocupada"] = True
                  maquina_livre["amostra_atual"] = id_amostra
                  maquina_livre["inicio_ocupacao"] = tempo_atual
-                 duracao = gera_tempo_servico(config["service_distribution"],config["mean_service_time"])
+                 duracao = gera_tempo_servico(config["service_distribution"],config["mean_service_time"], config["service_std_dev"])
                  lista_eventos.append((tempo_atual + duracao, EVENTO_SAIDA,id_amostra, maquina_livre["id"]))
             else:fila_espera.append({"id": id_amostra, "tempo_chegada": tempo_atual})
         elif tipo_evento == EVENTO_SAIDA:
