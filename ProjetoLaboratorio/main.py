@@ -1,3 +1,4 @@
+from motor_simulacao import simula_laboratorio
 config = {
     "lambda_rate": 20.0,
     "num_maquinas": 4,
@@ -7,3 +8,5 @@ config = {
     "simulation_time": 480,
     "drain_queue": True
 }
+resultados = simula_laboratorio(config)
+print(resultados)
