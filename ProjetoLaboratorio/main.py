@@ -7,11 +7,3 @@ config = {
     "simulation_time": 480,
     "drain_queue": True
 }
-maquinas ={
-            "id": "MQ_1",
-            "ocupada": False,
-            "amostra_atual": None,
-            "inicio_ocupacao": 0.0,
-            "tempo_total_trabalho": 0.0,
-            "total_processadas": 0
-}
