@@ -44,6 +44,10 @@ def cria_maquinas(numero_maquinas):
     maquinas = cria_maquinas(config["num_maquinas"])
     contador_amostras = contador_amostras + 1
     t_primeira = gera_intervalo_chegada(config["lambda_rate"])
+    if t_primeira <= config["simulation_time"]:
+        lista_eventos.append(
+            (t_primeira, EVENTO_CHEGADA, f"A_{contador_amostras}")
+    )
     lista_eventos.append(
         (t_primeira, EVENTO_CHEGADA, f"A_{contador_amostras}")
     )
