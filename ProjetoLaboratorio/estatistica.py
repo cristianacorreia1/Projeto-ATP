@@ -152,3 +152,55 @@ def calcular_metricas(resultado):
 
     else:
         fila_maxima = 0
+    # 5. TAXA DE OCUPAÇÃO DAS MÁQUINAS (percentagem do tempo em que cada máquina esteve efetivamente a trabalhar, em relação ao tempo total da simulação.)
+
+    ocupacao_maquinas = []
+
+    for maquina in maquinas:
+        tempo_trabalho = maquina["tempo_total_trabalho"]
+
+        if tempo_simulado > 0:
+            ocupacao = (tempo_trabalho / tempo_simulado) * 100
+
+        else:
+            ocupacao = 0
+        ocupacao_maquinas.append(ocupacao)
+
+    # Calcular a ocupação global das máquinas
+    numero_maquinas = len(maquinas)
+
+    if numero_maquinas > 0 and tempo_simulado > 0:
+        ocupacao_global = (
+            sum(maquina["tempo_total_trabalho"] for maquina in maquinas)
+            / (numero_maquinas * tempo_simulado)
+        ) * 100
+
+    else:
+        ocupacao_global = 0
+
+
+#6. DEVOLVER TODAS AS MÉTRICAS
+
+    metricas = {
+
+        "total_recebidas": total_recebidas,
+        "total_concluidas": total_concluidas,
+
+        "espera_media": espera_media,
+        "espera_maxima": espera_maxima,
+        "percentagem_sem_espera": percentagem_sem_espera,
+
+        "resposta_media": resposta_media,
+
+        "fila_media": fila_media,
+        "fila_maxima": fila_maxima,
+
+        "ocupacao_maquinas": ocupacao_maquinas,
+        "ocupacao_global": ocupacao_global
+
+    }
+
+    return metricas
+
+metricas = calcular_metricas(resultado_exemplo)
+print(metricas)
