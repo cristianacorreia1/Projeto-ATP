@@ -1,18 +1,4 @@
-"""Motor de simulação de eventos discretos de um laboratório de análises.
 
-Unidade de tempo: minuto (a taxa de chegada é dada em amostras/hora).
-
-Utilização pelos outros módulos:
-    resultado = simular(config, semente)
-
-O resultado é um dicionário com:
-    config         parâmetros efetivamente usados
-    semente        semente aleatória usada (ou None)
-    metricas       indicadores globais
-    maquinas       um dicionário por analisador
-    amostras       um dicionário por amostra recebida
-    fila_historico lista de {"tempo", "tamanho"} para o gráfico da fila
-"""
 import random
 import math
 EVENTO_CHEGADA = "CHEGADA"
