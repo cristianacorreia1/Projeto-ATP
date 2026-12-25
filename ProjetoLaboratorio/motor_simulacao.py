@@ -5,15 +5,15 @@ EVENTO_CHEGADA = "CHEGADA"
 EVENTO_SAIDA = "SAIDA"
 
 DISTRIBUICOES = ["normal", "exponential", "uniform"]
-TEMPO_MINIMO = 1.0  # duração mínima de uma análise (min)
+TEMPO_MINIMO = 1.0  
 
 PADRAO = {
-    "lambda_rate": 20.0,               # amostras/hora
+    "lambda_rate": 20.0,              
     "num_maquinas": 4,
     "service_distribution": "normal",
-    "mean_service_time": 8.0,          # minutos
-    "service_std_dev": 2.0,            # minutos
-    "simulation_time": 480.0,          # minutos (8 h)
+    "mean_service_time": 8.0,          
+    "service_std_dev": 2.0,           
+    "simulation_time": 480.0,         
     "drain_queue": True
 }
 
