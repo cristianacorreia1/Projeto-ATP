@@ -5,7 +5,7 @@ EVENTO_CHEGADA = "CHEGADA"
 EVENTO_SAIDA = "SAIDA"
 
 DISTRIBUICOES = ["normal", "exponential", "uniform"]
-TEMPO_MINIMO = 1.0  
+
 
 PADRAO = {
     "lambda_rate": 20.0,              
