@@ -10,3 +10,11 @@ config = {
 }
 resultados = simula_laboratorio(config)
 print(resultados)
+
+
+"""Ponto de entrada do simulador de laboratório."""
+
+import interface
+
+if __name__ == "__main__":
+    interface.executar()
