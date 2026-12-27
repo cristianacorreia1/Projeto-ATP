@@ -1,5 +1,6 @@
-import matplotlib.pyplot as plt #sempre que quisermos criar um gráfico, utilizamos plt
-import numpy as np
+import matplotlib.pyplot as plt # type: ignore #sempre que quisermos criar um gráfico, utilizamos plt
+import numpy as np # type: ignore
+import random
 
 def gera_graficos_laboratorio(resultado, metricas, taxas_lambda=None, esperas_medias=None):
 #os que têm None preciso do motor de simulação
@@ -20,8 +21,8 @@ def gera_graficos_laboratorio(resultado, metricas, taxas_lambda=None, esperas_me
 
     #GRAFICO 1
 
-    tempos_f = [p[0] for p in res["historico_fila"]]
-    tamanhos_f = [p[1] for p in res["historico_fila"]]
+    tempos_f = [p["tempo"] for p in historico]
+    tamanhos_f = [p["tamanho"] for p in historico]
 
     #axs[0,0] escolhe o espaço do primeiro gráfico
     #step cria um gráfico em degraus
@@ -82,18 +83,42 @@ def gera_graficos_laboratorio(resultado, metricas, taxas_lambda=None, esperas_me
     taxas_lambda = list(range(10, 61, 5))
     #testar desde 10 até 60 amostras por hora, aumentando de 5 em 5
     esperas_medias = []
+    resultados_cenarios = []
     
     for taxa in taxas_lambda:
         cfg_teste = dict(PADRAO)
         #cfg teste - cópia da configuração original que utilizamos para fazer experiências
         cfg_teste["lambda_rate"] = taxa
         medias_rep = [] #guarda as médias de espera das várias repetições para uma única taxa de chegada.
+        ocupacoes_rep = []
+        filas_rep = []    
+        
         for s in [10, 20, 30]: #sementes aleatórias (seeds) que usamos para fazer simulações diferentes
-            random.seed(s)
-            r = simular(cfg_teste)
-            medias_rep.append(r["espera_media"])
-        esperas_medias.append(np.mean(medias_rep))
-    
+            r = simular(cfg_teste, semente=s)
+            metricas_teste = calcular_metricas(r)
+            medias_rep.append(metricas_teste["espera_media"])
+            ocupacoes_rep.append(metricas_teste["ocupacao_global"])
+            filas_rep.append(metricas_teste["fila_media"])
+        espera_media = np.mean(medias_rep)
+        ocupacao_media = np.mean(ocupacoes_rep)
+        fila_media = np.mean(filas_rep)
+
+        esperas_medias.append(espera_media)
+        resultados_cenarios.append({
+        "taxa_chegada": taxa,
+        "espera_media": espera_media,
+        "ocupacao_global": ocupacao_media,
+        "fila_media": fila_media
+    })
+
+    print("\n===== ESTUDO DE GARGALOS =====")
+
+    for cenario in resultados_cenarios:
+        print(f"\nTaxa de chegada: {cenario['taxa_chegada']} amostras/hora")
+        print(f"Espera média: {cenario['espera_media']:.2f} min")
+        print(f"Ocupação global: {cenario['ocupacao_global']:.2f}%")
+        print(f"Fila média: {cenario['fila_media']:.2f}")
+
     axs[1, 1].plot(taxas_lambda, esperas_medias, marker="o", color="darkorange", linewidth=2)
     #plot - grafico de linhas; o - cada ponto um o
     
@@ -111,4 +136,10 @@ def gera_graficos_laboratorio(resultado, metricas, taxas_lambda=None, esperas_me
     plt.show() #apresenta os graficos no ecra
 
 # Desenhar o painel analítico
-gera_graficos_laboratorio(resultados, PADRAO) #nao sei oq por no r
+if __name__ == "__main__":
+
+    resultado = simular(PADRAO, semente=42)
+
+    metricas = calcular_metricas(resultado)
+
+    gera_graficos_laboratorio(resultado, metricas)
