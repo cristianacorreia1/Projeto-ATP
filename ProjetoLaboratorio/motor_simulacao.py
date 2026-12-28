@@ -18,20 +18,32 @@ PADRAO = {
 }
 
 def completar(config):
-    completa = dict(PADRAO)
-    completa.update(config)
-
+    completa = {}
+    for chave in padrao:
+        completa[chave]=padrao[chave]
+    for chave in config:
+        completa [chave]=config[chave]
+    valido=True 
     for chave in ["lambda_rate", "mean_service_time", "simulation_time"]:
         if not 0 < completa[chave] < math.inf:
-            raise ValueError(f"{chave} tem de ser um número positivo.")
+            print (f"Erro: {chave} tem de ser um número positivo.")
+            valido = False
     if not isinstance(completa["num_maquinas"], int) or completa["num_maquinas"] < 1:
-        raise ValueError("num_maquinas tem de ser um inteiro positivo.")
+        print("Erro: num_maquinas tem de ser um inteiro positivo.")
+        valido = False
     if not 0 <= completa["service_std_dev"] < math.inf:
-        raise ValueError("service_std_dev não pode ser negativo.")
+        print("Erro: service_std_dev não pode ser negativo.")
+        valido = False
     if completa["service_distribution"] not in DISTRIBUICOES:
-        raise ValueError("Distribuição de serviço desconhecida.")
+        print("Erro: Distribuição de serviço desconhecida.")
+        valido = False
+    if valido: 
+        resultado = completa 
+    else: 
+        resultado = None
+    return resultado
 
-    return completa
+ 
 
 
 
@@ -77,7 +89,11 @@ def cria_maquinas(numero_maquinas):
     return maquinas
 
 def procura_maquina_livre(maquinas: list):
-    return next((m for m in maquinas if not m["ocupada"]), None)
+    for maquina in maquinas: 
+        if not maquina["ocupada"]: 
+            return maquina 
+     return None
+
 
 def cria_amostra(numero, tempo_chegada):
     return {
@@ -111,7 +127,9 @@ def inicia_analise(eventos, amostra, maquina,tempo_atual, config):
 
 
 def media(valores):
-    return sum(valores) / len(valores) if valores else 0.0
+    if not valores:
+        return 0.0
+    return sum (valores)/len(valores)
 
 
 def calcula_fila_media(historico, tempo_total):
@@ -147,7 +165,7 @@ def calcula_metricas(amostras, maquinas, historico, tempo_total):
         "tempo_final": tempo_total
     }
 
-def simular(config: dict, semente: int | None = None) -> dict:
+def simular(config,semente=None):
     config = completar(config)
     if semente is not None:
         random.seed(semente)
@@ -174,8 +192,11 @@ def simular(config: dict, semente: int | None = None) -> dict:
             maquina["ocupada"] = False
             aberto = tempo_atual <= config["simulation_time"]
             if fila_espera and (aberto or config["drain_queue"]):
-                inicia_analise(eventos, fila_espera.pop(0), maquina,
-                               tempo_atual, config)
+                inicia_analise(eventos, fila_espera.pop(0), maquina, tempo_atual, config)
+            else:
+               maquina["ocupada"] = False
+               maquina["amostra_atual"] = None
+ 
         if len(fila_espera) != historico[-1]["tamanho"]:
             historico.append({"tempo": tempo_atual,
                               "tamanho": len(fila_espera)})
