@@ -83,7 +83,7 @@ def procura_maquina_livre(maquinas: list):
     for maquina in maquinas: 
         if not maquina["ocupada"]: 
             return maquina 
-     return None
+    return None
 
 
 def cria_amostra(numero, tempo_chegada):
