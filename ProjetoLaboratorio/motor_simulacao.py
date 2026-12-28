@@ -20,28 +20,19 @@ PADRAO = {
 def completar(config):
     completa = {}
     for chave in PADRAO:
-        completa[chave]=padrao[chave]
+        completa[chave]=PADRAO[chave]
     for chave in config:
         completa [chave]=config[chave]
-    valido=True 
     for chave in ["lambda_rate", "mean_service_time", "simulation_time"]:
         if not 0 < completa[chave] < math.inf:
-            print (f"Erro: {chave} tem de ser um número positivo.")
-            valido = False
+            raise ValueError(f"{chave} tem de ser um número positivo.")
     if not isinstance(completa["num_maquinas"], int) or completa["num_maquinas"] < 1:
-        print("Erro: num_maquinas tem de ser um inteiro positivo.")
-        valido = False
+        raise ValueError("num_maquinas tem de ser um inteiro positivo.")
     if not 0 <= completa["service_std_dev"] < math.inf:
-        print("Erro: service_std_dev não pode ser negativo.")
-        valido = False
+        raise ValueError("service_std_dev não pode ser negativo.")
     if completa["service_distribution"] not in DISTRIBUICOES:
-        print("Erro: Distribuição de serviço desconhecida.")
-        valido = False
-    if valido: 
-        resultado = completa 
-    else: 
-        resultado = None
-    return resultado
+        raise ValueError("Distribuição de serviço desconhecida.")
+    return completa
 
  
 
@@ -193,9 +184,6 @@ def simular(config,semente=None):
             aberto = tempo_atual <= config["simulation_time"]
             if fila_espera and (aberto or config["drain_queue"]):
                 inicia_analise(eventos, fila_espera.pop(0), maquina, tempo_atual, config)
-            else:
-               maquina["ocupada"] = False
-               maquina["amostra_atual"] = None
  
         if len(fila_espera) != historico[-1]["tamanho"]:
             historico.append({"tempo": tempo_atual,
