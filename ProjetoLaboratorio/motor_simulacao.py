@@ -19,7 +19,7 @@ PADRAO = {
 
 def completar(config):
     completa = {}
-    for chave in padrao:
+    for chave in PADRAO:
         completa[chave]=padrao[chave]
     for chave in config:
         completa [chave]=config[chave]
