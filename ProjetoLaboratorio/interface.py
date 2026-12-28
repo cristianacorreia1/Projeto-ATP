@@ -7,10 +7,10 @@ import time #momento em que a simulação começa
 
 #nas próximas linhas estamos importanto ficheiros ja existentes do motor (internos)
 import motor_simulacao as motor
-import analise
+import estatistica
 import graficos
 
-DISTRIBUICOES = ["normal", "exponential", "uniform"] #lista usada paracriar a caixa de seleção da janela
+DISTRIBUICOES = motor.DISTRIBUICOES #lista usada paracriar a caixa de seleção da janela
 GRAFICOS = {
     "Fila": "fila.png",
     "Ocupação": "ocupacao.png",
