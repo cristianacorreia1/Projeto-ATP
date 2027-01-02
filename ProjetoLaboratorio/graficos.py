@@ -2,8 +2,7 @@ import matplotlib.pyplot as plt # type: ignore #sempre que quisermos criar um gr
 import numpy as np # type: ignore
 import random
 
-def gera_graficos_laboratorio(resultado, metricas, taxas_lambda=None, esperas_medias=None):
-#os que têm None preciso do motor de simulação
+def gera_graficos_laboratorio(resultado, metricas, guardar=False, mostrar=True):
 
     """
     Cria um painel com os quatro gráficos do laboratório.
